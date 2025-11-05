@@ -1,0 +1,80 @@
+{
+  "name": "git-explorer-filter",
+  "displayName": "Git Explorer Filter",
+  "description": "Filtra el explorador nativo para mostrar SOLO archivos modificados en Git",
+  "version": "2.5.2",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitFilter.showOnlyModified",
+        "title": "Show Only Modified Files",
+        "category": "Git Filter"
+      },
+      {
+        "command": "gitFilter.showAll",
+        "title": "Show All Files",
+        "category": "Git Filter"
+      },
+      {
+        "command": "gitFilter.toggle",
+        "title": "Toggle Filter",
+        "category": "Git Filter",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "gitFilter.refresh",
+        "title": "Refresh (Re-scan)",
+        "category": "Git Filter",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "gitFilter.reset",
+        "title": "Reset (Emergency Fix)",
+        "category": "Git Filter",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "gitFilter.prepareUninstall",
+        "title": "Prepare for Uninstall",
+        "category": "Git Filter",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "gitFilter.toggle",
+          "group": "2_workspace@1"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "gitFilter.toggle",
+          "when": "view == workbench.explorer.fileView",
+          "group": "navigation@1"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^5.0.0"
+  },
+  "extensionDependencies": [
+    "vscode.git"
+  ]
+}
